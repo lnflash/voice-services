@@ -1,0 +1,46 @@
+{
+  "name": "@lnflash/voice-services-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cross-platform voice services: TTS, STT, AI providers, and voice management",
+  "author": "LNFLASH",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lnflash/voice-services.git"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@9.1.0",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint packages/*/src/**/*.ts --no-warn-ignored",
+    "lint:fix": "eslint packages/*/src/**/*.ts --fix",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "typecheck": "turbo run typecheck",
+    "typecheck:strict": "tsc --noEmit --strict",
+    "type-safety": "npx tsx scripts/type-safety-check.ts",
+    "verify": "pnpm typecheck && pnpm type-safety && pnpm lint && pnpm build",
+    "playground": "pnpm --filter playground dev"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@types/node": "^20.11.0",
+    "@vitest/coverage-v8": "^4.0.17",
+    "eslint": "^9.39.2",
+    "prettier": "^3.2.0",
+    "tsx": "^4.21.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.0",
+    "typescript-eslint": "^8.53.0",
+    "vitest": "^4.0.17"
+  }
+}
